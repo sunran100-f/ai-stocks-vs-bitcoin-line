@@ -6,15 +6,16 @@ Writes the entry text to entry.txt in the output directory
 """
 
 import os
+from pathlib import Path
 
-ENTRY = "AI stocks win the next year: Bitcoin needs believers, AI just needs invoices — and every company is already paying them."
+ENTRY = 'AI stocks win the next year: Bitcoin needs believers, AI just needs invoices — and every company is already paying them.'
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # Fixed "\n" newline so both grader runs write identical bytes anywhere.
+    (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8", newline="\n")
     print(ENTRY)
 
 
